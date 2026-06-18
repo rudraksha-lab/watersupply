@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Water Supply Management System - Admin Panel</title>
+    <title>Water Supply Management · Admin</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -20,1575 +20,534 @@
             --danger: #dc3545;
             --success: #198754;
             --warning: #f0a500;
-            --info: #0dcaf0;
             --water-blue: #0288d1;
-            --water-light: #e1f5fe;
-            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
             --radius: 12px;
             --radius-sm: 8px;
             --transition: 0.2s ease;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin:0; padding:0; box-sizing:border-box; }
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            display: flex;
-            min-height: 100vh;
-            line-height: 1.5;
+            background: var(--bg); color: var(--text);
+            display: flex; min-height: 100vh; line-height: 1.5;
         }
-
-        /* SIDEBAR */
         .sidebar {
-            width: 260px;
-            background: var(--sidebar-bg);
-            color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            z-index: 100;
-            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+            width: 260px; background: var(--sidebar-bg); color: #fff;
+            display: flex; flex-direction: column; position: fixed;
+            top:0; left:0; bottom:0; z-index:100;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.15);
             transition: transform var(--transition);
         }
         .sidebar-logo {
-            padding: 24px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
+            padding: 24px 20px; border-bottom:1px solid rgba(255,255,255,0.08);
+            display:flex; align-items:center; gap:12px;
+            font-size:1.25rem; font-weight:700;
         }
-        .sidebar-logo i {
-            font-size: 1.6rem;
-            color: #4fc3f7;
-        }
+        .sidebar-logo i { font-size:1.6rem; color:#4fc3f7; }
         .sidebar-nav {
-            flex: 1;
-            padding: 16px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
+            flex:1; padding:16px 12px; display:flex; flex-direction:column; gap:4px; overflow-y:auto;
         }
         .sidebar-nav button {
-            all: unset;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 13px 16px;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #b0c4d8;
-            transition: all var(--transition);
-            position: relative;
+            all:unset; display:flex; align-items:center; gap:12px;
+            padding:13px 16px; border-radius:var(--radius-sm);
+            cursor:pointer; font-size:0.95rem; font-weight:500;
+            color:#b0c4d8; transition:all var(--transition);
         }
-        .sidebar-nav button:hover {
-            background: var(--sidebar-hover);
-            color: #ffffff;
-        }
+        .sidebar-nav button:hover { background:var(--sidebar-hover); color:#fff; }
         .sidebar-nav button.active {
-            background: var(--sidebar-active);
-            color: #ffffff;
-            font-weight: 600;
-            box-shadow: inset 3px 0 0 #4fc3f7;
+            background:var(--sidebar-active); color:#fff; font-weight:600;
+            box-shadow:inset 3px 0 0 #4fc3f7;
         }
-        .sidebar-nav button i {
-            width: 22px;
-            text-align: center;
-            font-size: 1.1rem;
-        }
+        .sidebar-nav button i { width:22px; text-align:center; font-size:1.1rem; }
         .sidebar-nav button .badge {
-            margin-left: auto;
-            background: var(--danger);
-            color: #fff;
-            font-size: 0.7rem;
-            padding: 3px 8px;
-            border-radius: 20px;
-            font-weight: 600;
-            min-width: 22px;
-            text-align: center;
+            margin-left:auto; background:var(--danger); color:#fff;
+            font-size:0.7rem; padding:3px 8px; border-radius:20px;
+            font-weight:600; min-width:22px; text-align:center;
         }
         .sidebar-footer {
-            padding: 16px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 0.78rem;
-            color: #6b7d90;
-            text-align: center;
+            padding:16px 20px; border-top:1px solid rgba(255,255,255,0.08);
+            font-size:0.78rem; color:#6b7d90; text-align:center;
         }
-
-        /* MAIN */
         .main-content {
-            margin-left: 260px;
-            flex: 1;
-            padding: 28px 32px;
-            min-height: 100vh;
+            margin-left:260px; flex:1; padding:28px 32px; min-height:100vh;
             transition: margin var(--transition);
         }
-        .page {
-            display: none;
-        }
-        .page.active {
-            display: block;
-            animation: fadeSlideIn 0.35s ease;
-        }
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .page-header {
-            margin-bottom: 24px;
-        }
+        .page { display:none; }
+        .page.active { display:block; animation: fadeSlideIn 0.35s ease; }
+        @keyframes fadeSlideIn { from{opacity:0;transform:translateY(12px);} to{opacity:1;transform:translateY(0);} }
+        .page-header { margin-bottom:24px; }
         .page-header h1 {
-            font-size: 1.7rem;
-            font-weight: 700;
-            color: #0a1929;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-size:1.7rem; font-weight:700; color:#0a1929;
+            display:flex; align-items:center; gap:10px;
         }
-        .page-header h1 i {
-            color: var(--water-blue);
-        }
-        .page-header p {
-            color: var(--text-secondary);
-            margin-top: 4px;
-            font-size: 0.9rem;
-        }
-
-        /* CARDS GRID */
+        .page-header h1 i { color:var(--water-blue); }
+        .page-header p { color:var(--text-secondary); margin-top:4px; font-size:0.9rem; }
         .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 28px;
+            display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap:20px; margin-bottom:28px;
         }
         .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            padding: 22px 24px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            transition: all var(--transition);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
+            background:var(--card-bg); border-radius:var(--radius);
+            padding:22px 24px; box-shadow:var(--shadow);
+            border:1px solid var(--border); cursor:pointer;
+            transition:all var(--transition);
         }
-        .card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-2px);
-            border-color: #c8d6e0;
-        }
+        .card:hover { box-shadow:var(--shadow-lg); transform:translateY(-2px); }
         .card .card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 14px;
-            font-weight: bold;
+            width:48px; height:48px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.4rem; margin-bottom:14px;
         }
-        .card-icon.users {
-            background: #e3f2fd;
-            color: #1565c0;
-        }
-        .card-icon.distributors {
-            background: #e8f5e9;
-            color: #2e7d32;
-        }
-        .card-icon.bills {
-            background: #fff3e0;
-            color: #e65100;
-        }
-        .card-icon.urgent {
-            background: #fce4ec;
-            color: #c62828;
-        }
-        .card h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .card p {
-            color: var(--text-secondary);
-            font-size: 0.83rem;
-            margin: 0;
-        }
-        .card .count-badge {
-            position: absolute;
-            top: 18px;
-            right: 20px;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #d0d8e0;
-        }
-
-        /* TABLES */
+        .card-icon.users { background:#e3f2fd; color:#1565c0; }
+        .card-icon.distributors { background:#e8f5e9; color:#2e7d32; }
+        .card-icon.bills { background:#fff3e0; color:#e65100; }
+        .card-icon.urgent { background:#fce4ec; color:#c62828; }
+        .card h3 { font-size:1rem; font-weight:600; margin-bottom:4px; }
+        .card p { color:var(--text-secondary); font-size:0.83rem; margin:0; }
         .table-container {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            margin-bottom: 20px;
+            background:var(--card-bg); border-radius:var(--radius);
+            box-shadow:var(--shadow); border:1px solid var(--border); overflow:hidden; margin-bottom:20px;
         }
-        .table-container .table-header {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            background: #fafbfc;
+        .table-header {
+            padding:16px 20px; border-bottom:1px solid var(--border);
+            display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
         }
-        .table-header h2 {
-            font-size: 1.05rem;
-            font-weight: 600;
+        table { width:100%; border-collapse:collapse; }
+        table th, table td {
+            padding:12px 16px; text-align:left; font-size:0.88rem;
+            border-bottom:1px solid var(--border);
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        table th,
-        table td {
-            padding: 12px 16px;
-            text-align: left;
-            font-size: 0.88rem;
-            border-bottom: 1px solid var(--border);
-        }
-        table th {
-            background: #f8f9fb;
-            font-weight: 600;
-            color: #4a5568;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            position: sticky;
-            top: 0;
-        }
-        table tbody tr {
-            transition: background var(--transition);
-        }
-        table tbody tr:hover {
-            background: #f8fafc;
-        }
-        table tbody tr.clickable {
-            cursor: pointer;
-        }
-        table tbody tr.clickable:hover {
-            background: #e8f0fe;
-        }
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            color: #9aa5b4;
-        }
-        .empty-state i {
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 12px;
-        }
-
-        /* BUTTONS */
+        table th { background:#f8f9fb; font-weight:600; color:#4a5568; }
+        table tbody tr:hover { background:#f8fafc; }
+        table tbody tr.clickable { cursor:pointer; }
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 9px 16px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: all var(--transition);
-            white-space: nowrap;
-            letter-spacing: 0.2px;
+            display:inline-flex; align-items:center; gap:6px;
+            padding:9px 16px; border-radius:6px; font-size:0.85rem;
+            font-weight:600; cursor:pointer; border:none; transition:all var(--transition);
         }
-        .btn-primary {
-            background: var(--primary);
-            color: #fff;
-        }
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            box-shadow: 0 4px 14px rgba(13, 110, 253, 0.3);
-        }
-        .btn-danger {
-            background: var(--danger);
-            color: #fff;
-        }
-        .btn-danger:hover {
-            background: #bb2d3b;
-            box-shadow: 0 4px 14px rgba(220, 53, 69, 0.3);
-        }
-        .btn-warning {
-            background: var(--warning);
-            color: #1a1a1a;
-        }
-        .btn-warning:hover {
-            background: #d49400;
-        }
-        .btn-success {
-            background: var(--success);
-            color: #fff;
-        }
-        .btn-success:hover {
-            background: #157347;
-        }
-        .btn-outline {
-            background: #fff;
-            border: 2px solid var(--border);
-            color: #4a5568;
-        }
-        .btn-outline:hover {
-            border-color: #a0b0c0;
-            background: #f8fafc;
-        }
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: 0.78rem;
-            border-radius: 5px;
-        }
-        .btn-xs {
-            padding: 3px 8px;
-            font-size: 0.7rem;
-            border-radius: 4px;
-        }
-        .btn-group {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        /* BADGES */
+        .btn-primary { background:var(--primary); color:#fff; }
+        .btn-primary:hover { background:var(--primary-dark); }
+        .btn-danger { background:var(--danger); color:#fff; }
+        .btn-success { background:var(--success); color:#fff; }
+        .btn-outline { background:#fff; border:2px solid var(--border); color:#4a5568; }
+        .btn-xs { padding:3px 8px; font-size:0.7rem; border-radius:4px; }
         .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.73rem;
-            font-weight: 600;
-            letter-spacing: 0.3px;
+            display:inline-block; padding:4px 10px; border-radius:20px;
+            font-size:0.73rem; font-weight:600;
         }
-        .badge-credit {
-            background: #fff3cd;
-            color: #856404;
-        }
-        .badge-cash {
-            background: #d4edda;
-            color: #155724;
-        }
-        .badge-jar {
-            background: #e1f5fe;
-            color: #01579b;
-        }
-        .badge-bottle {
-            background: #f3e5f5;
-            color: #6a1b9a;
-        }
-        .badge-pending {
-            background: #ffeaa7;
-            color: #6d5c00;
-        }
-        .badge-delivered {
-            background: #c6f6d5;
-            color: #22543d;
-        }
-
-        /* MODAL */
+        .badge-jar { background:#e1f5fe; color:#01579b; }
+        .badge-bottle { background:#f3e5f5; color:#6a1b9a; }
+        .badge-credit { background:#fff3cd; color:#856404; }
+        .badge-cash { background:#d4edda; color:#155724; }
+        .badge-pending { background:#ffeaa7; }
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 200;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: fadeIn 0.2s ease;
-        }
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:200;
+            display:flex; align-items:center; justify-content:center;
         }
         .modal {
-            background: #fff;
-            border-radius: var(--radius);
-            padding: 28px 30px;
-            width: 90%;
-            max-width: 550px;
-            max-height: 85vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-            animation: modalPop 0.25s ease;
+            background:#fff; border-radius:var(--radius); padding:28px 30px;
+            width:90%; max-width:550px; max-height:85vh; overflow-y:auto;
+            box-shadow:0 20px 50px rgba(0,0,0,0.25);
         }
-        @keyframes modalPop {
-            from {
-                transform: scale(0.92);
-                opacity: 0;
-            }
-            to {
-                transform: scale(1);
-                opacity: 1;
-            }
+        .modal h2 { margin-bottom:18px; }
+        .form-group { margin-bottom:14px; }
+        .form-group label { display:block; font-weight:600; font-size:0.83rem; margin-bottom:4px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width:100%; padding:10px 12px; border:2px solid var(--border);
+            border-radius:6px; font-size:0.9rem;
         }
-        .modal h2 {
-            margin-bottom: 18px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .btn-row { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
+        .back-btn {
+            background: none; border: none; color: var(--water-blue);
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
         }
-        .modal .form-group {
-            margin-bottom: 14px;
-        }
-        .modal .form-group label {
-            display: block;
-            font-weight: 600;
-            font-size: 0.83rem;
-            margin-bottom: 4px;
-            color: #4a5568;
-        }
-        .modal .form-group input,
-        .modal .form-group select,
-        .modal .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 2px solid var(--border);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-family: inherit;
-            transition: border var(--transition);
-            background: #fafbfc;
-        }
-        .modal .form-group input:focus,
-        .modal .form-group select:focus,
-        .modal .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.08);
-        }
-        .modal .btn-row {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-            margin-top: 20px;
-        }
-        .close-icon {
-            float: right;
-            cursor: pointer;
-            font-size: 1.3rem;
-            color: #8899aa;
-            transition: color var(--transition);
-            background: none;
-            border: none;
-        }
-        .close-icon:hover {
-            color: #333;
-        }
-
-        /* DRILL-DOWN */
-        .drill-down {
-            background: #f8fafc;
-            border-left: 4px solid var(--water-blue);
-            margin: 0;
-            padding: 16px 20px;
-            display: none;
-            animation: fadeSlideIn 0.3s ease;
-        }
-        .drill-down.open {
-            display: block;
-        }
-        .drill-down h4 {
-            margin-bottom: 10px;
-            color: var(--water-blue);
-            font-weight: 600;
-        }
-
-        /* PROFILE */
-        .profile-card {
-            background: #fff;
-            border-radius: var(--radius);
-            padding: 32px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border);
-            max-width: 500px;
-        }
-        .profile-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: #e3f2fd;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            color: #1565c0;
-            margin-bottom: 16px;
-        }
-
-        /* TOAST */
         .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 999;
-            padding: 14px 22px;
-            border-radius: 8px;
-            color: #fff;
-            font-weight: 600;
-            font-size: 0.9rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            animation: slideUp 0.3s ease;
-            max-width: 400px;
+            position:fixed; bottom:30px; right:30px; z-index:999;
+            padding:14px 22px; border-radius:8px; color:#fff;
+            font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.2);
         }
-        @keyframes slideUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-        .toast-success {
-            background: #198754;
-        }
-        .toast-error {
-            background: #dc3545;
-        }
-        .toast-info {
-            background: #0d6efd;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 220px;
-                transform: translateX(-100%);
-            }
-            .sidebar.open {
-                transform: translateX(0);
-            }
-            .main-content {
-                margin-left: 0;
-                padding: 16px;
-            }
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
-            .modal {
-                width: 95%;
-                padding: 20px;
-            }
-            table {
-                font-size: 0.75rem;
-            }
-            table th,
-            table td {
-                padding: 8px 10px;
-            }
-        }
-        .mobile-toggle {
-            display: none;
-            position: fixed;
-            top: 12px;
-            left: 12px;
-            z-index: 150;
-            background: var(--sidebar-bg);
-            color: #fff;
-            border: none;
-            padding: 10px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1.2rem;
-        }
-        @media (max-width: 768px) {
-            .mobile-toggle {
-                display: block;
-            }
+        .toast-success { background:#198754; }
+        .toast-error { background:#dc3545; }
+        .toast-info { background:#0d6efd; }
+        @media (max-width:768px) {
+            .sidebar { width:220px; transform:translateX(-100%); }
+            .sidebar.open { transform:translateX(0); }
+            .main-content { margin-left:0; padding:16px; }
+            .cards-grid { grid-template-columns:1fr; }
         }
     </style>
 </head>
 <body>
-
-    <!-- Mobile Toggle -->
-    <button class="mobile-toggle" onclick="toggleSidebar()" title="Menu"><i class="fas fa-bars"></i></button>
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-        <div class="sidebar-logo">
-            <i class="fas fa-water"></i> AquaManage
-        </div>
+        <div class="sidebar-logo"><i class="fas fa-water"></i> AquaManage</div>
         <nav class="sidebar-nav">
-            <button class="active" data-page="home" onclick="navigateTo('home', this)">
-                <i class="fas fa-home"></i> Home
-            </button>
-            <button data-page="report" onclick="navigateTo('report', this)">
-                <i class="fas fa-chart-bar"></i> Report
-            </button>
-            <button data-page="urgent" onclick="navigateTo('urgent', this)" id="urgentNavBtn">
-                <i class="fas fa-exclamation-triangle"></i> Urgent / Notice
-                <span class="badge" id="urgentBadge" style="display:none;">0</span>
-            </button>
-            <button data-page="profile" onclick="navigateTo('profile', this)">
-                <i class="fas fa-user-circle"></i> Profile
-            </button>
+            <button class="active" data-page="home" onclick="navigateTo('home', this)"><i class="fas fa-home"></i> Home</button>
+            <button data-page="report" onclick="navigateTo('report', this)"><i class="fas fa-chart-bar"></i> Report</button>
+            <button data-page="urgent" onclick="navigateTo('urgent', this)" id="urgentNavBtn"><i class="fas fa-exclamation-triangle"></i> Urgent / Notice <span class="badge" id="urgentBadge" style="display:none;">0</span></button>
+            <button data-page="profile" onclick="navigateTo('profile', this)"><i class="fas fa-user-circle"></i> Profile</button>
         </nav>
-        <div class="sidebar-footer">© 2026 AquaManage v1.0</div>
+        <div class="sidebar-footer">© 2026 AquaManage</div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <div class="main-content" id="mainContent">
-
-        <!-- ========== HOME PAGE ========== -->
+        <!-- HOME PAGE -->
         <div class="page active" id="page-home">
-            <div class="page-header">
-                <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
-                <p>Manage users, distributors, bills & urgent notices</p>
-            </div>
-
-            <!-- Icon Cards -->
-            <div class="cards-grid">
-                <div class="card" onclick="openUserModal()">
-                    <div class="card-icon users"><i class="fas fa-users"></i></div>
-                    <h3>Users</h3>
-                    <p>Create, edit, delete users & assign distributors</p>
-                    <div class="count-badge" id="userCount">0</div>
+            <div id="homeDashboard">
+                <div class="page-header"><h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1><p>Manage users, distributors, bills & urgent notices</p></div>
+                <div class="cards-grid">
+                    <div class="card" onclick="showHomeSubView('users')"><div class="card-icon users"><i class="fas fa-users"></i></div><h3>Users</h3><p>Create, edit, delete & assign</p></div>
+                    <div class="card" onclick="showHomeSubView('distributors')"><div class="card-icon distributors"><i class="fas fa-truck"></i></div><h3>Distributors</h3><p>Manage distributor accounts</p></div>
+                    <div class="card" onclick="showHomeSubView('bills')"><div class="card-icon bills"><i class="fas fa-file-invoice-dollar"></i></div><h3>Bills</h3><p>Issue bills (credit/cash)</p></div>
+                    <div class="card" onclick="document.getElementById('urgentNoticesTable').scrollIntoView({behavior:'smooth'})"><div class="card-icon urgent"><i class="fas fa-bell"></i></div><h3>Urgent Notice</h3><p>Issue urgent delivery notice</p></div>
                 </div>
-                <div class="card" onclick="openDistributorModal()">
-                    <div class="card-icon distributors"><i class="fas fa-truck"></i></div>
-                    <h3>Distributors</h3>
-                    <p>Manage distributor accounts</p>
-                    <div class="count-badge" id="distributorCount">0</div>
-                </div>
-                <div class="card" onclick="openBillModal()">
-                    <div class="card-icon bills"><i class="fas fa-file-invoice-dollar"></i></div>
-                    <h3>Bills</h3>
-                    <p>Issue bills (credit/cash) by year & month</p>
-                    <div class="count-badge" id="billCount">0</div>
-                </div>
-                <div class="card" onclick="openUrgentNoticeModal()">
-                    <div class="card-icon urgent"><i class="fas fa-bell"></i></div>
-                    <h3>Urgent Notice</h3>
-                    <p>Issue urgent delivery notice to distributor</p>
-                    <div class="count-badge" id="noticeCount">0</div>
+                <div class="table-container" id="urgentNoticesTable">
+                    <div class="table-header"><h2><i class="fas fa-bell" style="color:#c62828;"></i> Urgent Notices (Admin → Distributor)</h2><button class="btn btn-danger" onclick="openUrgentNoticeModal()"><i class="fas fa-plus"></i> Issue Notice</button></div>
+                    <div style="overflow-x:auto;"><table><thead><tr><th>User</th><th>Distributor</th><th>Item</th><th>Qty</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="urgentNoticesTableBody"></tbody></table></div>
                 </div>
             </div>
-
-            <!-- Users Table -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2><i class="fas fa-users" style="color:#1565c0;"></i> All Users</h2>
-                    <button class="btn btn-primary" onclick="openUserModal()"><i class="fas fa-plus"></i> Add User</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Assigned Distributor</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="usersTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Distributors Table -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2><i class="fas fa-truck" style="color:#2e7d32;"></i> All Distributors</h2>
-                    <button class="btn btn-primary" onclick="openDistributorModal()"><i class="fas fa-plus"></i> Add
-                        Distributor</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr><th>Name</th><th>Email</th><th>Phone</th><th>Area</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="distributorsTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Urgent Notices Table -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2><i class="fas fa-bell" style="color:#c62828;"></i> Urgent Notices (Admin → Distributor)</h2>
-                    <button class="btn btn-danger" onclick="openUrgentNoticeModal()"><i class="fas fa-plus"></i> Issue
-                        Notice</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr><th>User</th><th>Distributor</th><th>Item</th><th>Qty</th><th>Status</th><th>Date</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="urgentNoticesTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Recent Bills Table -->
-            <div class="table-container">
-                <div class="table-header">
-                    <h2><i class="fas fa-file-invoice-dollar" style="color:#e65100;"></i> Recent Bills</h2>
-                    <button class="btn btn-warning" onclick="openBillModal()"><i class="fas fa-plus"></i> Issue Bill</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr><th>User</th><th>Distributor</th><th>Year-Month</th><th>Item</th><th>Qty</th><th>Amount</th><th>Payment</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="billsTableBody"></tbody>
-                    </table>
-                </div>
-            </div>
+            <div id="homeSubView" style="display:none;"></div>
         </div>
 
-        <!-- ========== REPORT PAGE ========== -->
+        <!-- REPORT PAGE -->
         <div class="page" id="page-report">
-            <div class="page-header">
-                <h1><i class="fas fa-chart-bar"></i> Sales Report</h1>
-                <p>View total jars & bottled water cases sold — distributor-wise per month</p>
-            </div>
+            <div class="page-header"><h1><i class="fas fa-chart-bar"></i> Sales Report</h1><p>Total jars & bottled water cases sold – distributor wise per month</p></div>
             <div class="table-container">
-                <div class="table-header">
-                    <h2>Select Month</h2>
-                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-                        <input type="month" id="reportMonth" style="padding:9px 12px;border:2px solid #e0e4e8;border-radius:6px;font-size:0.9rem;font-family:inherit;" onchange="renderReport()">
-                        <button class="btn btn-outline" onclick="renderReport()"><i class="fas fa-search"></i> View</button>
-                    </div>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr><th>Distributor</th><th>Area</th><th>Total Jars</th><th>Total Bottle Cases</th><th>Total Revenue</th><th>Details</th></tr>
-                        </thead>
-                        <tbody id="reportTableBody"></tbody>
-                    </table>
-                </div>
+                <div class="table-header"><h2>Select Month</h2><input type="month" id="reportMonth" onchange="renderReport()"></div>
+                <div style="overflow-x:auto;"><table><thead><tr><th>Distributor</th><th>Area</th><th>Total Jars</th><th>Total Cases</th><th>Revenue</th><th>Details</th></tr></thead><tbody id="reportTableBody"></tbody></table></div>
                 <div id="drillDownContainer" style="padding:0 20px 16px;"></div>
             </div>
         </div>
 
-        <!-- ========== URGENT / NOTICE PAGE ========== -->
+        <!-- URGENT / NOTICE PAGE -->
         <div class="page" id="page-urgent">
-            <div class="page-header">
-                <h1><i class="fas fa-exclamation-triangle"></i> Urgent Delivery Requests</h1>
-                <p>Requests from users for jar / bottled water delivery</p>
-            </div>
+            <div class="page-header"><h1><i class="fas fa-exclamation-triangle"></i> Urgent Delivery Requests</h1><p>Requests from users for jar / bottled water delivery</p></div>
             <div class="table-container">
-                <div class="table-header">
-                    <h2>User Requests</h2>
-                    <button class="btn btn-outline btn-sm" onclick="addSampleUserRequest()"><i class="fas fa-plus"></i> Add
-                        Sample Request</button>
-                </div>
-                <div style="overflow-x:auto;">
-                    <table>
-                        <thead>
-                            <tr><th>User</th><th>Item</th><th>Quantity</th><th>Description</th><th>Status</th><th>Date</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="userRequestsTableBody"></tbody>
-                    </table>
-                </div>
+                <div class="table-header"><h2>User Requests</h2><button class="btn btn-outline btn-sm" onclick="addSampleUserRequest()"><i class="fas fa-plus"></i> Add Sample</button></div>
+                <div style="overflow-x:auto;"><table><thead><tr><th>User</th><th>Item</th><th>Qty</th><th>Description</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="userRequestsTableBody"></tbody></table></div>
             </div>
         </div>
 
-        <!-- ========== PROFILE PAGE ========== -->
+        <!-- PROFILE PAGE -->
         <div class="page" id="page-profile">
-            <div class="page-header">
-                <h1><i class="fas fa-user-circle"></i> Admin Profile</h1>
-            </div>
-            <div class="profile-card">
-                <div class="profile-avatar"><i class="fas fa-user-shield"></i></div>
-                <h2 style="margin-bottom:4px;">Admin User</h2>
-                <p style="color:#5f6b7a;margin-bottom:16px;">admin@aquamanage.com</p>
-                <hr style="border-color:#e0e4e8;margin:16px 0;">
+            <div class="page-header"><h1><i class="fas fa-user-circle"></i> Admin Profile</h1></div>
+            <div style="background:#fff;border-radius:12px;padding:32px;max-width:500px;box-shadow:var(--shadow);">
+                <div style="width:80px;height:80px;border-radius:50%;background:#e3f2fd;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#1565c0;margin-bottom:16px;"><i class="fas fa-user-shield"></i></div>
+                <h2>Admin User</h2><p>admin@aquamanage.com</p>
+                <hr style="margin:16px 0;">
                 <p><strong>Role:</strong> Super Administrator</p>
                 <p><strong>Phone:</strong> +1 (555) 123-4567</p>
-                <p><strong>System:</strong> AquaManage v1.0</p>
                 <p><strong>Last Login:</strong> <span id="lastLogin">Just now</span></p>
-                <br>
-                <button class="btn btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                <button class="btn btn-danger" style="margin-top:16px;" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL OVERLAY (dynamic) -->
     <div id="modalContainer"></div>
-    <!-- TOAST CONTAINER -->
     <div id="toastContainer"></div>
 
     <script>
-        // ==================== DATA STORE ====================
-        const STORAGE_KEY = 'aquamanage_data';
-
-        function getDefaultData() {
+        // ---------- DATA STORE ----------
+        const STORAGE_KEY = 'aquamanage_v2';
+        function defaultData() {
             return {
                 users: [
-                    { id: 'u1', name: 'Ramesh Sharma', email: 'ramesh@email.com', phone: '9876543210',
-                        address: '123 Lake View Rd', assignedDistributorId: 'd1' },
-                    { id: 'u2', name: 'Priya Patel', email: 'priya@email.com', phone: '8765432109',
-                        address: '45 Green Park', assignedDistributorId: 'd1' },
-                    { id: 'u3', name: 'Amit Gupta', email: 'amit@email.com', phone: '7654321098',
-                        address: '78 Sunrise Ave', assignedDistributorId: 'd2' },
-                    { id: 'u4', name: 'Sneha Reddy', email: 'sneha@email.com', phone: '6543210987',
-                        address: '12 Palm Street', assignedDistributorId: 'd2' },
-                    { id: 'u5', name: 'Vikram Singh', email: 'vikram@email.com', phone: '9988776655',
-                        address: '90 Hilltop Colony', assignedDistributorId: 'd3' },
+                    { id:'u1', name:'Ramesh Sharma', email:'ramesh@email.com', phone:'9876543210', address:'123 Lake View Rd', assignedDistributorId:'d1' },
+                    { id:'u2', name:'Priya Patel', email:'priya@email.com', phone:'8765432109', address:'45 Green Park', assignedDistributorId:'d1' },
+                    { id:'u3', name:'Amit Gupta', email:'amit@email.com', phone:'7654321098', address:'78 Sunrise Ave', assignedDistributorId:'d2' },
+                    { id:'u4', name:'Sneha Reddy', email:'sneha@email.com', phone:'6543210987', address:'12 Palm Street', assignedDistributorId:'d2' },
+                    { id:'u5', name:'Vikram Singh', email:'vikram@email.com', phone:'9988776655', address:'90 Hilltop Colony', assignedDistributorId:'d3' },
                 ],
                 distributors: [
-                    { id: 'd1', name: 'BlueWave Supply', email: 'bluewave@email.com', phone: '9111222333',
-                        area: 'North Zone' },
-                    { id: 'd2', name: 'AquaPure Distributors', email: 'aquapure@email.com', phone: '9222333444',
-                        area: 'South Zone' },
-                    { id: 'd3', name: 'Crystal Clear Water', email: 'crystal@email.com', phone: '9333444555',
-                        area: 'East Zone' },
+                    { id:'d1', name:'BlueWave Supply', email:'bluewave@email.com', phone:'9111222333', area:'North Zone' },
+                    { id:'d2', name:'AquaPure Distributors', email:'aquapure@email.com', phone:'9222333444', area:'South Zone' },
+                    { id:'d3', name:'Crystal Clear Water', email:'crystal@email.com', phone:'9333444555', area:'East Zone' },
                 ],
                 bills: [
-                    { id: 'b1', userId: 'u1', distributorId: 'd1', year: 2026, month: 5, itemType: 'jar',
-                        quantity: 15, amount: 750, paymentType: 'cash', date: '2026-05-10' },
-                    { id: 'b2', userId: 'u2', distributorId: 'd1', year: 2026, month: 5, itemType: 'bottle',
-                        quantity: 8, amount: 1200, paymentType: 'credit', date: '2026-05-12' },
-                    { id: 'b3', userId: 'u3', distributorId: 'd2', year: 2026, month: 6, itemType: 'jar',
-                        quantity: 20, amount: 1000, paymentType: 'cash', date: '2026-06-02' },
-                    { id: 'b4', userId: 'u4', distributorId: 'd2', year: 2026, month: 6, itemType: 'bottle',
-                        quantity: 5, amount: 750, paymentType: 'cash', date: '2026-06-05' },
-                    { id: 'b5', userId: 'u5', distributorId: 'd3', year: 2026, month: 6, itemType: 'jar',
-                        quantity: 12, amount: 600, paymentType: 'credit', date: '2026-06-08' },
+                    { id:'b1', userId:'u1', distributorId:'d1', year:2026, month:5, itemType:'jar', quantity:15, amount:750, paymentType:'cash', date:'2026-05-10' },
+                    { id:'b2', userId:'u2', distributorId:'d1', year:2026, month:5, itemType:'bottle', quantity:8, amount:1200, paymentType:'credit', date:'2026-05-12' },
+                    { id:'b3', userId:'u3', distributorId:'d2', year:2026, month:6, itemType:'jar', quantity:20, amount:1000, paymentType:'cash', date:'2026-06-02' },
+                    { id:'b4', userId:'u4', distributorId:'d2', year:2026, month:6, itemType:'bottle', quantity:5, amount:750, paymentType:'cash', date:'2026-06-05' },
+                    { id:'b5', userId:'u5', distributorId:'d3', year:2026, month:6, itemType:'jar', quantity:12, amount:600, paymentType:'credit', date:'2026-06-08' },
                 ],
                 urgentNotices: [
-                    { id: 'n1', userId: 'u1', distributorId: 'd1', itemType: 'jar', quantity: 5,
-                        status: 'pending', date: '2026-06-15', description: 'Urgent delivery needed' },
+                    { id:'n1', userId:'u1', distributorId:'d1', itemType:'jar', quantity:5, status:'pending', date:'2026-06-15', description:'Urgent delivery needed' },
                 ],
                 userRequests: [
-                    { id: 'r1', userId: 'u3', itemType: 'jar', quantity: 3, status: 'pending',
-                        date: '2026-06-16', description: 'Need 3 jars urgently for event' },
-                    { id: 'r2', userId: 'u5', itemType: 'bottle', quantity: 2, status: 'pending',
-                        date: '2026-06-17', description: 'Running low on bottled water' },
+                    { id:'r1', userId:'u3', itemType:'jar', quantity:3, status:'pending', date:'2026-06-16', description:'Need 3 jars urgently' },
+                    { id:'r2', userId:'u5', itemType:'bottle', quantity:2, status:'pending', date:'2026-06-17', description:'Running low on bottled water' },
                 ],
-                nextId: { users: 6, distributors: 4, bills: 6, urgentNotices: 2, userRequests: 3 },
+                nextId: { users:6, distributors:4, bills:6, urgentNotices:2, userRequests:3 }
             };
         }
-
-        function loadData() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const data = JSON.parse(raw);
-                    // ensure all keys exist
-                    const def = getDefaultData();
-                    for (const key of Object.keys(def)) {
-                        if (!(key in data)) data[key] = def[key];
-                    }
-                    return data;
-                }
-            } catch (e) { /* fall through */ }
-            const d = getDefaultData();
-            saveData(d);
-            return d;
-        }
-
-        function saveData(data) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        }
-
         let DATA = loadData();
-
-        function persist() {
-            saveData(DATA);
+        function loadData() {
+            try { const d = JSON.parse(localStorage.getItem(STORAGE_KEY)); if(d) return d; } catch(e){}
+            const d = defaultData(); saveData(d); return d;
+        }
+        function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+        function persist() { saveData(DATA); }
+        function genId(type) {
+            const map = { user:'users', distributor:'distributors', bill:'bills', urgentNotice:'urgentNotices', userRequest:'userRequests' };
+            const key = map[type]; const id = type[0] + DATA.nextId[key]; DATA.nextId[key]++; persist(); return id;
         }
 
-        function generateId(prefix) {
-            const key = prefix + 'Id';
-            const numKey = prefix === 'user' ? 'users' : prefix === 'distributor' ? 'distributors' :
-                prefix === 'bill' ? 'bills' : prefix === 'urgentNotice' ? 'urgentNotices' : 'userRequests';
-            const id = prefix[0] + DATA.nextId[numKey];
-            DATA.nextId[numKey]++;
-            persist();
-            return id;
-        }
-
-        // ==================== NAVIGATION ====================
-        function navigateTo(pageName, btn) {
+        // ---------- NAVIGATION ----------
+        function navigateTo(page, btn) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.sidebar-nav button').forEach(b => b.classList.remove('active'));
-            const pageEl = document.getElementById('page-' + pageName);
-            if (pageEl) pageEl.classList.add('active');
-            if (btn) btn.classList.add('active');
-            // refresh data
-            DATA = loadData();
-            if (pageName === 'home') {
-                renderHome();
-            } else if (pageName === 'report') {
-                renderReport();
-            } else if (pageName === 'urgent') {
-                renderUrgentPage();
-            } else if (pageName === 'profile') {
-                updateProfile();
-            }
-            updateAllCounts();
-            updateUrgentBadge();
-            // close sidebar on mobile
-            if (window.innerWidth <= 768) {
-                document.getElementById('sidebar').classList.remove('open');
-            }
+            document.getElementById('page-'+page).classList.add('active');
+            if(btn) btn.classList.add('active');
+            if(page==='home') { resetHomeDashboard(); renderUrgentNotices(); }
+            else if(page==='report') renderReport();
+            else if(page==='urgent') renderUserRequests();
+            else if(page==='profile') document.getElementById('lastLogin').textContent = new Date().toLocaleString();
+            updateCounts();
         }
 
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
+        // ---------- HOME SUB-VIEWS ----------
+        let currentHomeSub = null;
+        function showHomeSubView(view) {
+            currentHomeSub = view;
+            document.getElementById('homeDashboard').style.display = 'none';
+            const sub = document.getElementById('homeSubView');
+            sub.style.display = 'block';
+            sub.innerHTML = `<button class="back-btn" onclick="resetHomeDashboard()"><i class="fas fa-arrow-left"></i> Back to Dashboard</button><div id="subContent"></div>`;
+            if(view==='users') renderUsersSub();
+            else if(view==='distributors') renderDistributorsSub();
+            else if(view==='bills') renderBillsSub();
+        }
+        function resetHomeDashboard() {
+            currentHomeSub = null;
+            document.getElementById('homeDashboard').style.display = 'block';
+            document.getElementById('homeSubView').style.display = 'none';
+            renderUrgentNotices();
+            updateCounts();
         }
 
-        // ==================== TOAST ====================
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = 'toast toast-' + type;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => { toast.remove(); }, 3000);
-        }
-
-        // ==================== MODAL ====================
-        function openModal(title, contentHTML, onSave) {
-            const container = document.getElementById('modalContainer');
+        function renderUsersSub() {
+            const container = document.getElementById('subContent');
             container.innerHTML = `
-            <div class="modal-overlay" onclick="if(event.target===this)closeModal()">
-              <div class="modal">
-                <button class="close-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
-                <h2>${title}</h2>
-                <div id="modalBody">${contentHTML}</div>
-                <div class="btn-row">
-                  <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-                  <button class="btn btn-primary" id="modalSaveBtn">Save</button>
-                </div>
-              </div>
+            <div class="table-container">
+              <div class="table-header"><h2>All Users</h2><button class="btn btn-primary" onclick="openUserModal()"><i class="fas fa-plus"></i> Add User</button></div>
+              <table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Assigned Distributor</th><th>Actions</th></tr></thead>
+              <tbody id="usersSubTable"></tbody></table>
             </div>`;
-            document.getElementById('modalSaveBtn').addEventListener('click', () => {
-                if (onSave) onSave();
+            renderUsersSubTable();
+        }
+        function renderUsersSubTable() {
+            const tbody = document.getElementById('usersSubTable');
+            if(!tbody) return;
+            tbody.innerHTML = DATA.users.length ? DATA.users.map(u => `
+            <tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${u.phone||'-'}</td><td>${u.address||'-'}</td>
+              <td>${getDistName(u.assignedDistributorId)}</td>
+              <td><button class="btn btn-outline btn-xs" onclick="openUserModal('${u.id}')"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-danger btn-xs" onclick="deleteUser('${u.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="6">No users</td></tr>`;
+        }
+
+        function renderDistributorsSub() {
+            const container = document.getElementById('subContent');
+            container.innerHTML = `
+            <div class="table-container">
+              <div class="table-header"><h2>All Distributors</h2><button class="btn btn-primary" onclick="openDistributorModal()"><i class="fas fa-plus"></i> Add</button></div>
+              <table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Area</th><th>Actions</th></tr></thead>
+              <tbody id="distSubTable"></tbody></table>
+            </div>`;
+            renderDistSubTable();
+        }
+        function renderDistSubTable() {
+            const tbody = document.getElementById('distSubTable');
+            if(!tbody) return;
+            tbody.innerHTML = DATA.distributors.length ? DATA.distributors.map(d => `
+            <tr><td><strong>${d.name}</strong></td><td>${d.email}</td><td>${d.phone||'-'}</td><td>${d.area||'-'}</td>
+              <td><button class="btn btn-outline btn-xs" onclick="openDistributorModal('${d.id}')"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-danger btn-xs" onclick="deleteDistributor('${d.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="5">No distributors</td></tr>`;
+        }
+
+        function renderBillsSub() {
+            const container = document.getElementById('subContent');
+            container.innerHTML = `
+            <div class="table-container">
+              <div class="table-header"><h2>All Bills</h2><button class="btn btn-warning" onclick="openBillModal()"><i class="fas fa-plus"></i> Issue Bill</button></div>
+              <table><thead><tr><th>User</th><th>Distributor</th><th>Month</th><th>Item</th><th>Qty</th><th>Amount</th><th>Payment</th><th>Actions</th></tr></thead>
+              <tbody id="billsSubTable"></tbody></table>
+            </div>`;
+            renderBillsSubTable();
+        }
+        function renderBillsSubTable() {
+            const tbody = document.getElementById('billsSubTable');
+            if(!tbody) return;
+            const sorted = [...DATA.bills].sort((a,b)=>b.date.localeCompare(a.date));
+            tbody.innerHTML = sorted.length ? sorted.map(b => `
+            <tr><td>${getUserName(b.userId)}</td><td>${getDistName(b.distributorId)}</td><td>${b.year}-${String(b.month).padStart(2,'0')}</td>
+              <td><span class="badge ${b.itemType==='jar'?'badge-jar':'badge-bottle'}">${b.itemType}</span></td>
+              <td>${b.quantity}</td><td>₹${b.amount}</td>
+              <td><span class="badge ${b.paymentType==='credit'?'badge-credit':'badge-cash'}">${b.paymentType}</span></td>
+              <td><button class="btn btn-outline btn-xs" onclick="openBillModal('${b.id}')"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-danger btn-xs" onclick="deleteBill('${b.id}')"><i class="fas fa-trash"></i></button></td></tr>`).join('') : `<tr><td colspan="8">No bills</td></tr>`;
+        }
+
+        function renderUrgentNotices() {
+            const tbody = document.getElementById('urgentNoticesTableBody');
+            if(!tbody) return;
+            tbody.innerHTML = DATA.urgentNotices.length ? DATA.urgentNotices.map(n => `
+            <tr><td>${getUserName(n.userId)}</td><td>${getDistName(n.distributorId)}</td><td>${n.itemType}</td><td>${n.quantity}</td>
+              <td><span class="badge badge-pending">${n.status}</span></td><td>${n.date}</td>
+              <td><button class="btn btn-success btn-xs" onclick="markNoticeDelivered('${n.id}')">✔</button>
+              <button class="btn btn-outline btn-xs" onclick="openUrgentNoticeModal('${n.id}')">✎</button>
+              <button class="btn btn-danger btn-xs" onclick="deleteUrgentNotice('${n.id}')">✕</button></td></tr>`).join('') : `<tr><td colspan="7">No notices</td></tr>`;
+        }
+
+        // ---------- MODALS ----------
+        function openModal(title, html, onSave) {
+            const container = document.getElementById('modalContainer');
+            container.innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+            <h2>${title}</h2><div>${html}</div><div class="btn-row"><button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            <button class="btn btn-primary" id="modalSaveBtn">Save</button></div></div></div>`;
+            document.getElementById('modalSaveBtn').onclick = ()=>{ if(onSave) onSave(); };
+        }
+        function closeModal() { document.getElementById('modalContainer').innerHTML = ''; }
+
+        function openUserModal(editId=null) {
+            const u = editId ? DATA.users.find(x=>x.id===editId) : null;
+            const distOpts = DATA.distributors.map(d=>`<option value="${d.id}" ${u&&u.assignedDistributorId===d.id?'selected':''}>${d.name}</option>`).join('');
+            openModal(u?'Edit User':'New User', `
+            <div class="form-group"><label>Name</label><input id="uname" value="${u?u.name:''}"></div>
+            <div class="form-group"><label>Email</label><input id="uemail" value="${u?u.email:''}"></div>
+            <div class="form-group"><label>Phone</label><input id="uphone" value="${u?u.phone:''}"></div>
+            <div class="form-group"><label>Address</label><input id="uaddr" value="${u?u.address:''}"></div>
+            <div class="form-group"><label>Distributor</label><select id="udist">${distOpts}</select></div>`, ()=>{
+                const name=document.getElementById('uname').value.trim(), email=document.getElementById('uemail').value.trim();
+                if(!name||!email){ showToast('Name & email required','error'); return; }
+                if(u){ u.name=name; u.email=email; u.phone=document.getElementById('uphone').value; u.address=document.getElementById('uaddr').value; u.assignedDistributorId=document.getElementById('udist').value; }
+                else { DATA.users.push({ id:genId('user'), name, email, phone:document.getElementById('uphone').value, address:document.getElementById('uaddr').value, assignedDistributorId:document.getElementById('udist').value }); }
+                persist(); closeModal(); refreshAfterUserChange(); showToast('Saved!','success');
             });
         }
+        function deleteUser(id) { if(!confirm('Delete user?'))return; DATA.users = DATA.users.filter(u=>u.id!==id); DATA.bills = DATA.bills.filter(b=>b.userId!==id); DATA.urgentNotices = DATA.urgentNotices.filter(n=>n.userId!==id); DATA.userRequests = DATA.userRequests.filter(r=>r.userId!==id); persist(); refreshAfterUserChange(); showToast('Deleted','info'); }
 
-        function closeModal() {
-            document.getElementById('modalContainer').innerHTML = '';
-        }
-
-        // ==================== USER MODAL ====================
-        function openUserModal(editId = null) {
-            const user = editId ? DATA.users.find(u => u.id === editId) : null;
-            const title = user ? 'Edit User' : 'Create New User';
-            const distOptions = DATA.distributors.map(d =>
-                `<option value="${d.id}" ${user && user.assignedDistributorId===d.id?'selected':''}>${d.name} (${d.area})</option>`
-            ).join('');
-            const html = `
-            <div class="form-group"><label>Name</label><input id="userName" value="${user?user.name:''}" placeholder="Full name"></div>
-            <div class="form-group"><label>Email</label><input id="userEmail" type="email" value="${user?user.email:''}" placeholder="email@example.com"></div>
-            <div class="form-group"><label>Phone</label><input id="userPhone" value="${user?user.phone:''}" placeholder="Phone number"></div>
-            <div class="form-group"><label>Address</label><input id="userAddress" value="${user?user.address:''}" placeholder="Address"></div>
-            <div class="form-group"><label>Assign Distributor</label><select id="userDistributor"><option value="">-- Select --</option>${distOptions}</select></div>
-          `;
-            openModal(title, html, () => {
-                const name = document.getElementById('userName').value.trim();
-                const email = document.getElementById('userEmail').value.trim();
-                const phone = document.getElementById('userPhone').value.trim();
-                const address = document.getElementById('userAddress').value.trim();
-                const distId = document.getElementById('userDistributor').value;
-                if (!name || !email) { showToast('Name and Email are required!', 'error'); return; }
-                if (user) {
-                    user.name = name;
-                    user.email = email;
-                    user.phone = phone;
-                    user.address = address;
-                    user.assignedDistributorId = distId || null;
-                } else {
-                    const newUser = { id: generateId('user'), name, email, phone, address,
-                        assignedDistributorId: distId || null };
-                    DATA.users.push(newUser);
-                }
-                persist();
-                closeModal();
-                renderHome();
-                updateAllCounts();
-                showToast(user ? 'User updated!' : 'User created!', 'success');
+        function openDistributorModal(editId=null) {
+            const d = editId ? DATA.distributors.find(x=>x.id===editId) : null;
+            openModal(d?'Edit Distributor':'New Distributor', `
+            <div class="form-group"><label>Name</label><input id="dname" value="${d?d.name:''}"></div>
+            <div class="form-group"><label>Email</label><input id="demail" value="${d?d.email:''}"></div>
+            <div class="form-group"><label>Phone</label><input id="dphone" value="${d?d.phone:''}"></div>
+            <div class="form-group"><label>Area</label><input id="darea" value="${d?d.area:''}"></div>`, ()=>{
+                const name=document.getElementById('dname').value.trim(), email=document.getElementById('demail').value.trim();
+                if(!name||!email){ showToast('Name & email required','error'); return; }
+                if(d){ d.name=name; d.email=email; d.phone=document.getElementById('dphone').value; d.area=document.getElementById('darea').value; }
+                else { DATA.distributors.push({ id:genId('distributor'), name, email, phone:document.getElementById('dphone').value, area:document.getElementById('darea').value }); }
+                persist(); closeModal(); refreshAfterDistChange(); showToast('Saved!','success');
             });
         }
+        function deleteDistributor(id) { if(!confirm('Delete distributor?'))return; DATA.distributors = DATA.distributors.filter(d=>d.id!==id); DATA.users.forEach(u=>{if(u.assignedDistributorId===id) u.assignedDistributorId=null;}); DATA.bills = DATA.bills.filter(b=>b.distributorId!==id); DATA.urgentNotices = DATA.urgentNotices.filter(n=>n.distributorId!==id); persist(); refreshAfterDistChange(); showToast('Deleted','info'); }
 
-        function deleteUser(id) {
-            if (!confirm('Delete this user? This will also remove their bills and notices.')) return;
-            DATA.users = DATA.users.filter(u => u.id !== id);
-            DATA.bills = DATA.bills.filter(b => b.userId !== id);
-            DATA.urgentNotices = DATA.urgentNotices.filter(n => n.userId !== id);
-            DATA.userRequests = DATA.userRequests.filter(r => r.userId !== id);
-            persist();
-            renderHome();
-            updateAllCounts();
-            showToast('User deleted.', 'info');
-        }
-
-        // ==================== DISTRIBUTOR MODAL ====================
-        function openDistributorModal(editId = null) {
-            const dist = editId ? DATA.distributors.find(d => d.id === editId) : null;
-            const title = dist ? 'Edit Distributor' : 'Create New Distributor';
-            const html = `
-            <div class="form-group"><label>Name</label><input id="distName" value="${dist?dist.name:''}" placeholder="Distributor name"></div>
-            <div class="form-group"><label>Email</label><input id="distEmail" type="email" value="${dist?dist.email:''}" placeholder="email@example.com"></div>
-            <div class="form-group"><label>Phone</label><input id="distPhone" value="${dist?dist.phone:''}" placeholder="Phone number"></div>
-            <div class="form-group"><label>Area</label><input id="distArea" value="${dist?dist.area:''}" placeholder="Service area"></div>
-          `;
-            openModal(title, html, () => {
-                const name = document.getElementById('distName').value.trim();
-                const email = document.getElementById('distEmail').value.trim();
-                const phone = document.getElementById('distPhone').value.trim();
-                const area = document.getElementById('distArea').value.trim();
-                if (!name || !email) { showToast('Name and Email are required!', 'error'); return; }
-                if (dist) {
-                    dist.name = name;
-                    dist.email = email;
-                    dist.phone = phone;
-                    dist.area = area;
-                } else {
-                    DATA.distributors.push({ id: generateId('distributor'), name, email, phone, area });
-                }
-                persist();
-                closeModal();
-                renderHome();
-                updateAllCounts();
-                showToast(dist ? 'Distributor updated!' : 'Distributor created!', 'success');
+        function openBillModal(editId=null) {
+            const b = editId ? DATA.bills.find(x=>x.id===editId) : null;
+            const userOpts = DATA.users.map(u=>`<option value="${u.id}" ${b&&b.userId===u.id?'selected':''}>${u.name}</option>`).join('');
+            const ym = b ? `${b.year}-${String(b.month).padStart(2,'0')}` : `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`;
+            openModal(b?'Edit Bill':'Issue Bill', `
+            <div class="form-group"><label>Year-Month</label><input type="month" id="bym" value="${ym}"></div>
+            <div class="form-group"><label>User</label><select id="buser">${userOpts}</select></div>
+            <div class="form-group"><label>Item</label><select id="bitem"><option value="jar" ${b&&b.itemType==='jar'?'selected':''}>Jar</option><option value="bottle" ${b&&b.itemType==='bottle'?'selected':''}>Bottle Case</option></select></div>
+            <div class="form-group"><label>Qty</label><input type="number" id="bqty" value="${b?b.quantity:''}" min="1"></div>
+            <div class="form-group"><label>Amount ₹</label><input type="number" id="bamt" value="${b?b.amount:''}" step="0.01"></div>
+            <div class="form-group"><label>Payment</label><select id="bpay"><option value="cash" ${b&&b.paymentType==='cash'?'selected':''}>Cash Paid</option><option value="credit" ${b&&b.paymentType==='credit'?'selected':''}>Credit Left</option></select></div>`, ()=>{
+                const ymv=document.getElementById('bym').value, userId=document.getElementById('buser').value;
+                const qty=parseInt(document.getElementById('bqty').value)||0, amt=parseFloat(document.getElementById('bamt').value)||0;
+                if(!ymv||!userId||qty<=0){ showToast('Fill all fields','error'); return; }
+                const [year,month]=ymv.split('-').map(Number);
+                const user = DATA.users.find(u=>u.id===userId);
+                const distId = user ? user.assignedDistributorId : null;
+                if(!distId){ showToast('User has no distributor','error'); return; }
+                if(b){ b.year=year; b.month=month; b.userId=userId; b.distributorId=distId; b.itemType=document.getElementById('bitem').value; b.quantity=qty; b.amount=amt; b.paymentType=document.getElementById('bpay').value; }
+                else { DATA.bills.push({ id:genId('bill'), userId, distributorId:distId, year, month, itemType:document.getElementById('bitem').value, quantity:qty, amount:amt, paymentType:document.getElementById('bpay').value, date:new Date().toISOString().split('T')[0] }); }
+                persist(); closeModal(); refreshAfterBillChange(); showToast('Saved!','success');
             });
         }
+        function deleteBill(id) { if(!confirm('Delete bill?'))return; DATA.bills = DATA.bills.filter(b=>b.id!==id); persist(); refreshAfterBillChange(); showToast('Deleted','info'); }
 
-        function deleteDistributor(id) {
-            if (!confirm(
-                    'Delete this distributor? Users assigned to them will lose their distributor link. Bills and notices will be removed.'
-                    )) return;
-            DATA.distributors = DATA.distributors.filter(d => d.id !== id);
-            DATA.users.forEach(u => { if (u.assignedDistributorId === id) u.assignedDistributorId = null; });
-            DATA.bills = DATA.bills.filter(b => b.distributorId !== id);
-            DATA.urgentNotices = DATA.urgentNotices.filter(n => n.distributorId !== id);
-            persist();
-            renderHome();
-            updateAllCounts();
-            showToast('Distributor deleted.', 'info');
-        }
-
-        // ==================== BILL MODAL ====================
-        function openBillModal(editId = null) {
-            const bill = editId ? DATA.bills.find(b => b.id === editId) : null;
-            const title = bill ? 'Edit Bill' : 'Issue New Bill';
-            const userOptions = DATA.users.map(u =>
-                `<option value="${u.id}" ${bill&&bill.userId===u.id?'selected':''}>${u.name}</option>`).join('');
-            const now = new Date();
-            const defaultYearMonth = bill ? `${bill.year}-${String(bill.month).padStart(2,'0')}` :
-                `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            const html = `
-            <div class="form-group"><label>Year & Month</label><input type="month" id="billYearMonth" value="${defaultYearMonth}"></div>
-            <div class="form-group"><label>User</label><select id="billUser">${userOptions}</select></div>
-            <div class="form-group"><label>Item Type</label><select id="billItemType">
-              <option value="jar" ${bill&&bill.itemType==='jar'?'selected':''}>Jar (20L)</option>
-              <option value="bottle" ${bill&&bill.itemType==='bottle'?'selected':''}>Bottled Water Case</option>
-            </select></div>
-            <div class="form-group"><label>Quantity</label><input type="number" id="billQty" value="${bill?bill.quantity:''}" placeholder="Number of jars/cases" min="1"></div>
-            <div class="form-group"><label>Amount (₹)</label><input type="number" id="billAmount" value="${bill?bill.amount:''}" placeholder="Total amount" min="0" step="0.01"></div>
-            <div class="form-group"><label>Payment Type</label><select id="billPayment">
-              <option value="cash" ${bill&&bill.paymentType==='cash'?'selected':''}>Cash Paid</option>
-              <option value="credit" ${bill&&bill.paymentType==='credit'?'selected':''}>Credit Left</option>
-            </select></div>
-          `;
-            openModal(title, html, () => {
-                const ym = document.getElementById('billYearMonth').value;
-                const userId = document.getElementById('billUser').value;
-                const itemType = document.getElementById('billItemType').value;
-                const quantity = parseInt(document.getElementById('billQty').value) || 0;
-                const amount = parseFloat(document.getElementById('billAmount').value) || 0;
-                const paymentType = document.getElementById('billPayment').value;
-                if (!ym || !userId || quantity <= 0) { showToast('Please fill all fields correctly!',
-                        'error'); return; }
-                const [year, month] = ym.split('-').map(Number);
-                const user = DATA.users.find(u => u.id === userId);
-                const distributorId = user ? user.assignedDistributorId : null;
-                if (!distributorId) { showToast('Selected user has no distributor assigned!', 'error'); return; }
-                if (bill) {
-                    bill.year = year;
-                    bill.month = month;
-                    bill.userId = userId;
-                    bill.distributorId = distributorId;
-                    bill.itemType = itemType;
-                    bill.quantity = quantity;
-                    bill.amount = amount;
-                    bill.paymentType = paymentType;
-                } else {
-                    DATA.bills.push({ id: generateId('bill'), userId, distributorId, year, month, itemType,
-                        quantity, amount, paymentType, date: new Date().toISOString().split('T')[0] });
-                }
-                persist();
-                closeModal();
-                renderHome();
-                updateAllCounts();
-                showToast(bill ? 'Bill updated!' : 'Bill issued!', 'success');
+        function openUrgentNoticeModal(editId=null) {
+            const n = editId ? DATA.urgentNotices.find(x=>x.id===editId) : null;
+            const userOpts = DATA.users.map(u=>`<option value="${u.id}" ${n&&n.userId===u.id?'selected':''}>${u.name}</option>`).join('');
+            const distOpts = DATA.distributors.map(d=>`<option value="${d.id}" ${n&&n.distributorId===d.id?'selected':''}>${d.name}</option>`).join('');
+            openModal(n?'Edit Notice':'Issue Urgent Notice', `
+            <div class="form-group"><label>User</label><select id="nuser">${userOpts}</select></div>
+            <div class="form-group"><label>Distributor</label><select id="ndist">${distOpts}</select></div>
+            <div class="form-group"><label>Item</label><select id="nitem"><option value="jar">Jar</option><option value="bottle">Bottle Case</option></select></div>
+            <div class="form-group"><label>Qty</label><input type="number" id="nqty" value="${n?n.quantity:''}" min="1"></div>
+            <div class="form-group"><label>Desc</label><textarea id="ndesc">${n?n.description:''}</textarea></div>`, ()=>{
+                const userId=document.getElementById('nuser').value, distId=document.getElementById('ndist').value, qty=parseInt(document.getElementById('nqty').value)||0;
+                if(!userId||!distId||qty<=0){ showToast('Fill fields','error'); return; }
+                if(n){ n.userId=userId; n.distributorId=distId; n.itemType=document.getElementById('nitem').value; n.quantity=qty; n.description=document.getElementById('ndesc').value; }
+                else { DATA.urgentNotices.push({ id:genId('urgentNotice'), userId, distributorId:distId, itemType:document.getElementById('nitem').value, quantity:qty, status:'pending', date:new Date().toISOString().split('T')[0], description:document.getElementById('ndesc').value }); }
+                persist(); closeModal(); renderUrgentNotices(); updateCounts(); showToast('Saved!','success');
             });
         }
+        function deleteUrgentNotice(id) { if(!confirm('Delete?'))return; DATA.urgentNotices = DATA.urgentNotices.filter(n=>n.id!==id); persist(); renderUrgentNotices(); updateCounts(); }
+        function markNoticeDelivered(id) { const n=DATA.urgentNotices.find(x=>x.id===id); if(n){ n.status='delivered'; persist(); renderUrgentNotices(); updateCounts(); } }
 
-        function deleteBill(id) {
-            if (!confirm('Delete this bill?')) return;
-            DATA.bills = DATA.bills.filter(b => b.id !== id);
-            persist();
-            renderHome();
-            updateAllCounts();
-            showToast('Bill deleted.', 'info');
-        }
+        function refreshAfterUserChange() { if(currentHomeSub==='users') renderUsersSubTable(); renderUrgentNotices(); updateCounts(); }
+        function refreshAfterDistChange() { if(currentHomeSub==='distributors') renderDistSubTable(); if(currentHomeSub==='users') renderUsersSubTable(); renderUrgentNotices(); updateCounts(); }
+        function refreshAfterBillChange() { if(currentHomeSub==='bills') renderBillsSubTable(); updateCounts(); }
 
-        // ==================== URGENT NOTICE MODAL (Admin → Distributor) ====================
-        function openUrgentNoticeModal(editId = null) {
-            const notice = editId ? DATA.urgentNotices.find(n => n.id === editId) : null;
-            const title = notice ? 'Edit Urgent Notice' : 'Issue Urgent Notice';
-            const userOptions = DATA.users.map(u =>
-                `<option value="${u.id}" ${notice&&notice.userId===u.id?'selected':''}>${u.name}</option>`).join('');
-            const distOptions = DATA.distributors.map(d =>
-                `<option value="${d.id}" ${notice&&notice.distributorId===d.id?'selected':''}>${d.name} (${d.area})</option>`
-            ).join('');
-            const html = `
-            <div class="form-group"><label>User (Recipient)</label><select id="noticeUser">${userOptions}</select></div>
-            <div class="form-group"><label>Distributor</label><select id="noticeDistributor">${distOptions}</select></div>
-            <div class="form-group"><label>Item Type</label><select id="noticeItemType">
-              <option value="jar" ${notice&&notice.itemType==='jar'?'selected':''}>Jar (20L)</option>
-              <option value="bottle" ${notice&&notice.itemType==='bottle'?'selected':''}>Bottled Water Case</option>
-            </select></div>
-            <div class="form-group"><label>Quantity</label><input type="number" id="noticeQty" value="${notice?notice.quantity:''}" placeholder="Number of jars/cases" min="1"></div>
-            <div class="form-group"><label>Description</label><textarea id="noticeDesc" rows="2" placeholder="Urgent delivery note...">${notice?notice.description:''}</textarea></div>
-          `;
-            openModal(title, html, () => {
-                const userId = document.getElementById('noticeUser').value;
-                const distributorId = document.getElementById('noticeDistributor').value;
-                const itemType = document.getElementById('noticeItemType').value;
-                const quantity = parseInt(document.getElementById('noticeQty').value) || 0;
-                const description = document.getElementById('noticeDesc').value.trim();
-                if (!userId || !distributorId || quantity <= 0) { showToast(
-                        'Please fill all fields correctly!', 'error'); return; }
-                if (notice) {
-                    notice.userId = userId;
-                    notice.distributorId = distributorId;
-                    notice.itemType = itemType;
-                    notice.quantity = quantity;
-                    notice.description = description;
-                } else {
-                    DATA.urgentNotices.push({ id: generateId('urgentNotice'), userId, distributorId, itemType,
-                        quantity, status: 'pending', date: new Date().toISOString().split('T')[0],
-                        description });
-                }
-                persist();
-                closeModal();
-                renderHome();
-                updateAllCounts();
-                updateUrgentBadge();
-                showToast(notice ? 'Notice updated!' : 'Urgent notice issued!', 'success');
-            });
-        }
-
-        function deleteUrgentNotice(id) {
-            if (!confirm('Delete this urgent notice?')) return;
-            DATA.urgentNotices = DATA.urgentNotices.filter(n => n.id !== id);
-            persist();
-            renderHome();
-            updateAllCounts();
-            updateUrgentBadge();
-            showToast('Notice deleted.', 'info');
-        }
-
-        function markNoticeDelivered(id) {
-            const notice = DATA.urgentNotices.find(n => n.id === id);
-            if (notice) { notice.status = 'delivered';
-                persist();
-                renderHome();
-                updateUrgentBadge();
-                showToast('Marked as delivered.', 'success'); }
-        }
-
-        // ==================== USER REQUEST (Urgent Page) ====================
-        function markRequestDelivered(id) {
-            const req = DATA.userRequests.find(r => r.id === id);
-            if (req) { req.status = 'delivered';
-                persist();
-                renderUrgentPage();
-                updateUrgentBadge();
-                showToast('Request marked as delivered.', 'success'); }
-        }
-
-        function deleteUserRequest(id) {
-            if (!confirm('Delete this request?')) return;
-            DATA.userRequests = DATA.userRequests.filter(r => r.id !== id);
-            persist();
-            renderUrgentPage();
-            updateUrgentBadge();
-            showToast('Request deleted.', 'info');
-        }
-
-        function addSampleUserRequest() {
-            const users = DATA.users;
-            if (users.length === 0) { showToast('Add users first!', 'error'); return; }
-            const randomUser = users[Math.floor(Math.random() * users.length)];
-            DATA.userRequests.push({
-                id: generateId('userRequest'),
-                userId: randomUser.id,
-                itemType: Math.random() > 0.5 ? 'jar' : 'bottle',
-                quantity: Math.floor(Math.random() * 8) + 1,
-                status: 'pending',
-                date: new Date().toISOString().split('T')[0],
-                description: 'Urgent delivery requested by user'
-            });
-            persist();
-            renderUrgentPage();
-            updateUrgentBadge();
-            showToast('Sample request added!', 'info');
-        }
-
-        // ==================== RENDER HELPERS ====================
-        function getUserName(id) { const u = DATA.users.find(x => x.id === id); return u ? u.name : 'Unknown'; }
-
-        function getDistributorName(id) { const d = DATA.distributors.find(x => x.id === id); return d ? d.name : 'N/A'; }
-
-        function getDistributorArea(id) { const d = DATA.distributors.find(x => x.id === id); return d ? d.area : 'N/A'; }
-
-        // ==================== RENDER HOME ====================
-        function renderHome() {
-            DATA = loadData();
-            // Users table
-            const usersTbody = document.getElementById('usersTableBody');
-            if (DATA.users.length === 0) {
-                usersTbody.innerHTML =
-                    `<tr><td colspan="6" class="empty-state"><i class="fas fa-users-slash"></i>No users yet</td></tr>`;
-            } else {
-                usersTbody.innerHTML = DATA.users.map(u => `
-              <tr>
-                <td><strong>${u.name}</strong></td>
-                <td>${u.email}</td>
-                <td>${u.phone||'-'}</td>
-                <td>${u.address||'-'}</td>
-                <td><span style="color:#1565c0;font-weight:500;">${getDistributorName(u.assignedDistributorId)}</span></td>
-                <td>
-                  <div class="btn-group">
-                    <button class="btn btn-outline btn-xs" onclick="openUserModal('${u.id}')"><i class="fas fa-edit"></i></button>
-                    <button class="btn btn-danger btn-xs" onclick="deleteUser('${u.id}')"><i class="fas fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>`).join('');
-            }
-
-            // Distributors table
-            const distTbody = document.getElementById('distributorsTableBody');
-            if (DATA.distributors.length === 0) {
-                distTbody.innerHTML =
-                    `<tr><td colspan="5" class="empty-state"><i class="fas fa-truck"></i>No distributors yet</td></tr>`;
-            } else {
-                distTbody.innerHTML = DATA.distributors.map(d => `
-              <tr>
-                <td><strong>${d.name}</strong></td>
-                <td>${d.email}</td>
-                <td>${d.phone||'-'}</td>
-                <td>${d.area||'-'}</td>
-                <td>
-                  <div class="btn-group">
-                    <button class="btn btn-outline btn-xs" onclick="openDistributorModal('${d.id}')"><i class="fas fa-edit"></i></button>
-                    <button class="btn btn-danger btn-xs" onclick="deleteDistributor('${d.id}')"><i class="fas fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>`).join('');
-            }
-
-            // Urgent notices table
-            const noticesTbody = document.getElementById('urgentNoticesTableBody');
-            if (DATA.urgentNotices.length === 0) {
-                noticesTbody.innerHTML =
-                    `<tr><td colspan="7" class="empty-state"><i class="fas fa-bell-slash"></i>No urgent notices</td></tr>`;
-            } else {
-                noticesTbody.innerHTML = DATA.urgentNotices.map(n => `
-              <tr>
-                <td>${getUserName(n.userId)}</td>
-                <td>${getDistributorName(n.distributorId)}</td>
-                <td><span class="badge ${n.itemType==='jar'?'badge-jar':'badge-bottle'}">${n.itemType==='jar'?'Jar':'Bottle Case'}</span></td>
-                <td><strong>${n.quantity}</strong></td>
-                <td><span class="badge ${n.status==='pending'?'badge-pending':'badge-delivered'}">${n.status}</span></td>
-                <td>${n.date}</td>
-                <td>
-                  <div class="btn-group">
-                    ${n.status==='pending'?`<button class="btn btn-success btn-xs" onclick="markNoticeDelivered('${n.id}')"><i class="fas fa-check"></i></button>`:''}
-                    <button class="btn btn-outline btn-xs" onclick="openUrgentNoticeModal('${n.id}')"><i class="fas fa-edit"></i></button>
-                    <button class="btn btn-danger btn-xs" onclick="deleteUrgentNotice('${n.id}')"><i class="fas fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>`).join('');
-            }
-
-            // Bills table (recent 20)
-            const billsTbody = document.getElementById('billsTableBody');
-            const recentBills = [...DATA.bills].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 20);
-            if (recentBills.length === 0) {
-                billsTbody.innerHTML =
-                    `<tr><td colspan="8" class="empty-state"><i class="fas fa-file-invoice"></i>No bills yet</td></tr>`;
-            } else {
-                billsTbody.innerHTML = recentBills.map(b => `
-              <tr>
-                <td>${getUserName(b.userId)}</td>
-                <td>${getDistributorName(b.distributorId)}</td>
-                <td>${b.year}-${String(b.month).padStart(2,'0')}</td>
-                <td><span class="badge ${b.itemType==='jar'?'badge-jar':'badge-bottle'}">${b.itemType==='jar'?'Jar':'Bottle'}</span></td>
-                <td>${b.quantity}</td>
-                <td><strong>₹${b.amount.toFixed(2)}</strong></td>
-                <td><span class="badge ${b.paymentType==='credit'?'badge-credit':'badge-cash'}">${b.paymentType==='credit'?'Credit Left':'Cash Paid'}</span></td>
-                <td>
-                  <div class="btn-group">
-                    <button class="btn btn-outline btn-xs" onclick="openBillModal('${b.id}')"><i class="fas fa-edit"></i></button>
-                    <button class="btn btn-danger btn-xs" onclick="deleteBill('${b.id}')"><i class="fas fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>`).join('');
-            }
-
-            updateAllCounts();
-            updateUrgentBadge();
-        }
-
-        function updateAllCounts() {
-            document.getElementById('userCount').textContent = DATA.users.length;
-            document.getElementById('distributorCount').textContent = DATA.distributors.length;
-            document.getElementById('billCount').textContent = DATA.bills.length;
-            document.getElementById('noticeCount').textContent = DATA.urgentNotices.filter(n => n.status === 'pending')
-                .length;
-        }
-
-        function updateUrgentBadge() {
-            const pendingCount = DATA.userRequests.filter(r => r.status === 'pending').length + DATA.urgentNotices.filter(
-                n => n.status === 'pending').length;
-            const badge = document.getElementById('urgentBadge');
-            if (pendingCount > 0) {
-                badge.style.display = 'inline-block';
-                badge.textContent = pendingCount;
-            } else {
-                badge.style.display = 'none';
-            }
-        }
-
-        // ==================== RENDER REPORT ====================
+        // ---------- REPORT ----------
         function renderReport() {
-            DATA = loadData();
-            const monthInput = document.getElementById('reportMonth');
-            const now = new Date();
-            if (!monthInput.value) monthInput.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            const [year, month] = (monthInput.value || '').split('-').map(Number);
+            const ym = document.getElementById('reportMonth').value;
+            if(!ym) return;
+            const [year,month] = ym.split('-').map(Number);
+            const monthBills = DATA.bills.filter(b=>b.year===year && b.month===month);
+            const agg = {};
+            DATA.distributors.forEach(d=>{ agg[d.id] = {jars:0,bottles:0,revenue:0}; });
+            monthBills.forEach(b=>{ if(!agg[b.distributorId]) agg[b.distributorId]={jars:0,bottles:0,revenue:0}; if(b.itemType==='jar') agg[b.distributorId].jars+=b.quantity; else agg[b.distributorId].bottles+=b.quantity; agg[b.distributorId].revenue+=b.amount; });
+            const rows = DATA.distributors.map(d=>({dist:d, agg:agg[d.id]})).filter(r=>r.agg.jars||r.agg.bottles);
             const tbody = document.getElementById('reportTableBody');
-            const drillContainer = document.getElementById('drillDownContainer');
-            drillContainer.innerHTML = '';
-
-            if (!year || !month) {
-                tbody.innerHTML =
-                    `<tr><td colspan="6" class="empty-state"><i class="fas fa-calendar"></i>Please select a month</td></tr>`;
-                return;
-            }
-
-            // Aggregate bills for selected month
-            const monthBills = DATA.bills.filter(b => b.year === year && b.month === month);
-            const distAgg = {}; // distributorId -> {jars, bottles, revenue}
-            DATA.distributors.forEach(d => { distAgg[d.id] = { jars: 0, bottles: 0, revenue: 0 }; });
-            monthBills.forEach(b => {
-                if (!distAgg[b.distributorId]) distAgg[b.distributorId] = { jars: 0, bottles: 0, revenue: 0 };
-                if (b.itemType === 'jar') distAgg[b.distributorId].jars += b.quantity;
-                else distAgg[b.distributorId].bottles += b.quantity;
-                distAgg[b.distributorId].revenue += b.amount;
-            });
-
-            const rows = DATA.distributors.map(d => ({
-                dist: d,
-                agg: distAgg[d.id] || { jars: 0, bottles: 0, revenue: 0 },
-            })).filter(r => r.agg.jars > 0 || r.agg.bottles > 0 || r.agg.revenue > 0);
-
-            if (rows.length === 0) {
-                tbody.innerHTML =
-                    `<tr><td colspan="6" class="empty-state"><i class="fas fa-chart-pie"></i>No sales data for ${year}-${String(month).padStart(2,'0')}</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = rows.map((r, idx) => `
-            <tr class="clickable" onclick="toggleDrillDown('${r.dist.id}', ${year}, ${month}, this)" data-dist-id="${r.dist.id}">
-              <td><strong>${r.dist.name}</strong></td>
-              <td>${r.dist.area||'-'}</td>
-              <td><span class="badge badge-jar">${r.agg.jars} Jars</span></td>
-              <td><span class="badge badge-bottle">${r.agg.bottles} Cases</span></td>
-              <td><strong>₹${r.agg.revenue.toFixed(2)}</strong></td>
-              <td><i class="fas fa-chevron-down" style="color:#0288d1;"></i> Click to expand</td>
-            </tr>
-            <tr class="drill-down-row" id="drill-${r.dist.id}" style="display:none;">
-              <td colspan="6">
-                <div class="drill-down open" id="drill-content-${r.dist.id}">
-                  <h4>📋 User-wise Breakdown — ${r.dist.name}</h4>
-                  <div id="drill-inner-${r.dist.id}">Loading...</div>
-                </div>
-              </td>
-            </tr>
-          `).join('');
+            tbody.innerHTML = rows.length ? rows.map(r=>`<tr class="clickable" onclick="toggleDrill('${r.dist.id}',${year},${month})"><td>${r.dist.name}</td><td>${r.dist.area}</td><td>${r.agg.jars}</td><td>${r.agg.bottles}</td><td>₹${r.agg.revenue.toFixed(2)}</td><td><i class="fas fa-chevron-down"></i></td></tr>`).join('') : '<tr><td colspan="6">No data</td></tr>';
         }
-
-        function toggleDrillDown(distId, year, month, rowEl) {
-            const drillRow = document.getElementById('drill-' + distId);
-            const drillInner = document.getElementById('drill-inner-' + distId);
-            const isOpen = drillRow.style.display !== 'none';
-
-            // Close all other drill-downs
-            document.querySelectorAll('.drill-down-row').forEach(r => r.style.display = 'none');
-            document.querySelectorAll('.clickable i.fa-chevron-up').forEach(i => {
-                i.classList.remove('fa-chevron-up');
-                i.classList.add('fa-chevron-down');
-            });
-
-            if (isOpen) {
-                drillRow.style.display = 'none';
-                const icon = rowEl.querySelector('i');
-                if (icon) { icon.classList.remove('fa-chevron-up');
-                    icon.classList.add('fa-chevron-down'); }
-                return;
-            }
-
-            drillRow.style.display = 'table-row';
-            const icon = rowEl.querySelector('i');
-            if (icon) { icon.classList.remove('fa-chevron-down');
-                icon.classList.add('fa-chevron-up'); }
-
-            // Populate user breakdown
-            const distBills = DATA.bills.filter(b => b.distributorId === distId && b.year === year && b.month === month);
+        function toggleDrill(distId, year, month) {
+            const container = document.getElementById('drillDownContainer');
+            const bills = DATA.bills.filter(b=>b.distributorId===distId && b.year===year && b.month===month);
             const userAgg = {};
-            distBills.forEach(b => {
-                if (!userAgg[b.userId]) userAgg[b.userId] = { jars: 0, bottles: 0, revenue: 0 };
-                if (b.itemType === 'jar') userAgg[b.userId].jars += b.quantity;
-                else userAgg[b.userId].bottles += b.quantity;
-                userAgg[b.userId].revenue += b.amount;
-            });
-            const userRows = Object.entries(userAgg).map(([uid, agg]) => ({
-                user: DATA.users.find(u => u.id === uid),
-                agg,
-            })).filter(x => x.user);
-
-            if (userRows.length === 0) {
-                drillInner.innerHTML =
-                    '<p style="color:#8899aa;padding:12px 0;">No individual user sales found for this period.</p>';
-            } else {
-                drillInner.innerHTML = `
-              <table style="width:100%;margin-top:8px;">
-                <thead><tr><th>User</th><th>Email</th><th>Jars</th><th>Bottle Cases</th><th>Revenue</th></tr></thead>
-                <tbody>${userRows.map(r=>`
-                  <tr>
-                    <td><strong>${r.user.name}</strong></td>
-                    <td>${r.user.email}</td>
-                    <td>${r.agg.jars}</td>
-                    <td>${r.agg.bottles}</td>
-                    <td>₹${r.agg.revenue.toFixed(2)}</td>
-                  </tr>`).join('')}</tbody>
-              </table>`;
-            }
+            bills.forEach(b=>{ if(!userAgg[b.userId]) userAgg[b.userId]={jars:0,bottles:0,revenue:0}; if(b.itemType==='jar') userAgg[b.userId].jars+=b.quantity; else userAgg[b.userId].bottles+=b.quantity; userAgg[b.userId].revenue+=b.amount; });
+            const users = Object.entries(userAgg).map(([uid,agg])=>({user:DATA.users.find(u=>u.id===uid), agg})).filter(x=>x.user);
+            container.innerHTML = `<h4>User breakdown</h4><table><tr><th>User</th><th>Jars</th><th>Cases</th><th>Revenue</th></tr>${users.map(r=>`<tr><td>${r.user.name}</td><td>${r.agg.jars}</td><td>${r.agg.bottles}</td><td>₹${r.agg.revenue.toFixed(2)}</td></tr>`).join('')}</table>`;
         }
 
-        // ==================== RENDER URGENT PAGE ====================
-        function renderUrgentPage() {
-            DATA = loadData();
+        // ---------- URGENT PAGE ----------
+        function renderUserRequests() {
             const tbody = document.getElementById('userRequestsTableBody');
-            if (DATA.userRequests.length === 0) {
-                tbody.innerHTML =
-                    `<tr><td colspan="7" class="empty-state"><i class="fas fa-inbox"></i>No user requests yet</td></tr>`;
-            } else {
-                tbody.innerHTML = DATA.userRequests.map(r => `
-              <tr>
-                <td><strong>${getUserName(r.userId)}</strong></td>
-                <td><span class="badge ${r.itemType==='jar'?'badge-jar':'badge-bottle'}">${r.itemType==='jar'?'Jar':'Bottle Case'}</span></td>
-                <td>${r.quantity}</td>
-                <td>${r.description||'-'}</td>
-                <td><span class="badge ${r.status==='pending'?'badge-pending':'badge-delivered'}">${r.status}</span></td>
-                <td>${r.date}</td>
-                <td>
-                  <div class="btn-group">
-                    ${r.status==='pending'?`<button class="btn btn-success btn-xs" onclick="markRequestDelivered('${r.id}')"><i class="fas fa-check"></i> Deliver</button>`:''}
-                    <button class="btn btn-danger btn-xs" onclick="deleteUserRequest('${r.id}')"><i class="fas fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>`).join('');
-            }
-            updateUrgentBadge();
+            tbody.innerHTML = DATA.userRequests.length ? DATA.userRequests.map(r=>`<tr><td>${getUserName(r.userId)}</td><td>${r.itemType}</td><td>${r.quantity}</td><td>${r.description}</td><td>${r.status}</td><td>${r.date}</td><td><button class="btn btn-success btn-xs" onclick="markRequestDelivered('${r.id}')">Deliver</button> <button class="btn btn-danger btn-xs" onclick="deleteUserRequest('${r.id}')">✕</button></td></tr>`).join('') : '<tr><td colspan="7">No requests</td></tr>';
         }
-
-        // ==================== PROFILE ====================
-        function updateProfile() {
-            document.getElementById('lastLogin').textContent = new Date().toLocaleString();
+        function addSampleUserRequest() {
+            const u = DATA.users[Math.floor(Math.random()*DATA.users.length)];
+            DATA.userRequests.push({ id:genId('userRequest'), userId:u.id, itemType:Math.random()>0.5?'jar':'bottle', quantity:Math.floor(Math.random()*8)+1, status:'pending', date:new Date().toISOString().split('T')[0], description:'Urgent request' });
+            persist(); renderUserRequests(); updateCounts();
         }
+        function markRequestDelivered(id) { const r=DATA.userRequests.find(x=>x.id===id); if(r){ r.status='delivered'; persist(); renderUserRequests(); updateCounts(); } }
+        function deleteUserRequest(id) { DATA.userRequests = DATA.userRequests.filter(r=>r.id!==id); persist(); renderUserRequests(); updateCounts(); }
 
-        function handleLogout() {
-            if (confirm('Are you sure you want to logout?')) {
-                showToast('Logged out successfully. Redirecting...', 'info');
-                setTimeout(() => {
-                    document.body.innerHTML =
-                        '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-size:1.5rem;font-family:sans-serif;">👋 You have been logged out.<br><small>Refresh to login again.</small></div>';
-                }, 800);
-            }
+        // ---------- HELPERS ----------
+        function getUserName(id) { const u=DATA.users.find(x=>x.id===id); return u?u.name:'Unknown'; }
+        function getDistName(id) { const d=DATA.distributors.find(x=>x.id===id); return d?d.name:'N/A'; }
+        function updateCounts() {
+            document.getElementById('urgentBadge').textContent = DATA.urgentNotices.filter(n=>n.status==='pending').length + DATA.userRequests.filter(r=>r.status==='pending').length;
+            document.getElementById('urgentBadge').style.display = (DATA.urgentNotices.filter(n=>n.status==='pending').length + DATA.userRequests.filter(r=>r.status==='pending').length) >0 ? 'inline-block':'none';
         }
+        function showToast(msg,type) {
+            const t=document.createElement('div'); t.className='toast toast-'+type; t.textContent=msg;
+            document.getElementById('toastContainer').appendChild(t); setTimeout(()=>t.remove(),3000);
+        }
+        function handleLogout() { if(confirm('Logout?')) { showToast('Logged out','info'); setTimeout(()=>document.body.innerHTML='<h2>Logged out</h2>',800); } }
 
-        // ==================== INITIALIZATION ====================
+        // ---------- INIT ----------
         function init() {
             DATA = loadData();
-            // Set report month to current
-            const now = new Date();
-            document.getElementById('reportMonth').value =
-            `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            renderHome();
-            renderReport();
-            renderUrgentPage();
-            updateAllCounts();
-            updateUrgentBadge();
-            updateProfile();
+            document.getElementById('reportMonth').value = `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}`;
+            renderUrgentNotices(); renderReport(); renderUserRequests(); updateCounts();
         }
-
-        // Handle sidebar active state on page load
         document.addEventListener('DOMContentLoaded', init);
-
-        // Close modal on Escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeModal();
-        });
-
-        // Handle mobile sidebar click outside
-        document.addEventListener('click', function(e) {
-            if (window.innerWidth <= 768) {
-                const sidebar = document.getElementById('sidebar');
-                const toggle = document.querySelector('.mobile-toggle');
-                if (!sidebar.contains(e.target) && !toggle.contains(e.target) && sidebar.classList.contains(
-                        'open')) {
-                    sidebar.classList.remove('open');
-                }
-            }
-        });
-
-        console.log('🚰 AquaManage Water Supply Management System Ready');
-        console.log('📊 Admin Panel with full CRUD, Reports & Urgent Notices');
-        console.log('💾 Data persisted in localStorage');
     </script>
 </body>
 </html>
